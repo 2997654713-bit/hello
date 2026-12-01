@@ -189,9 +189,58 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; }
     }
+    #snowCanvas {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 5;
+    }
+    .snowman {
+      position: fixed; right: 18px; bottom: 18px; width: 120px;
+      pointer-events: none; z-index: 4;
+      filter: drop-shadow(0 8px 14px rgba(34, 57, 45, .18));
+    }
+    @media (max-width: 560px) {
+      .snowman { width: 84px; right: 12px; bottom: 12px; }
+    }
   </style>
 </head>
 <body>
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+  <!-- 장식용 눈사람 -->
+  <div class="snowman" aria-hidden="true">
+    <svg viewBox="0 0 160 190" xmlns="http://www.w3.org/2000/svg" role="img">
+      <!-- 그림자 -->
+      <ellipse cx="80" cy="176" rx="46" ry="10" fill="#6f8975" opacity=".22"/>
+      <!-- 팔(나뭇가지) -->
+      <path d="M45 128 L22 108 M45 128 L26 132" stroke="#8a6a4a" stroke-width="5" stroke-linecap="round"/>
+      <path d="M115 128 L138 108 M115 128 L134 132" stroke="#8a6a4a" stroke-width="5" stroke-linecap="round"/>
+      <!-- 몸통 -->
+      <circle cx="80" cy="132" r="44" fill="#fffdf7" stroke="#e5e2d7" stroke-width="2"/>
+      <!-- 머리 -->
+      <circle cx="80" cy="56" r="30" fill="#fffdf7" stroke="#e5e2d7" stroke-width="2"/>
+      <!-- 눈 -->
+      <circle cx="70" cy="52" r="3.5" fill="#263d36"/>
+      <circle cx="90" cy="52" r="3.5" fill="#263d36"/>
+      <!-- 코(당근) -->
+      <path d="M80 58 L100 62 L80 66 Z" fill="#d58a59"/>
+      <!-- 미소 -->
+      <path d="M72 68 Q80 74 88 68" fill="none" stroke="#b87564" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- 뺨 -->
+      <circle cx="64" cy="62" r="5" fill="#e9a58e" opacity=".55"/>
+      <circle cx="96" cy="62" r="5" fill="#e9a58e" opacity=".55"/>
+      <!-- 목도리 -->
+      <rect x="58" y="76" width="44" height="13" rx="6" fill="#d58a59"/>
+      <rect x="92" y="84" width="13" height="26" rx="5" fill="#c4733f"/>
+      <!-- 단추 -->
+      <circle cx="80" cy="122" r="4" fill="#263d36"/>
+      <circle cx="80" cy="140" r="4" fill="#263d36"/>
+      <!-- 모자 -->
+      <path d="M56 30 Q80 6 104 30 Z" fill="#183d32"/>
+      <rect x="52" y="28" width="56" height="8" rx="4" fill="#183d32"/>
+      <circle cx="80" cy="12" r="6" fill="#d58a59"/>
+    </svg>
+  </div>
+
   <header class="site-header">
     <div class="nav-wrap">
       <a class="brand" href="#home" aria-label="윤서하 포트폴리오 홈">SEOHA<span>.</span></a>
@@ -530,6 +579,69 @@
       }
     });
     syncAnimation();
+
+    // ===== 눈송이 애니메이션 =====
+    (function initSnow() {
+      const canvas = document.getElementById('snowCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (reducedMotion.matches) return; // 시스템이 애니메이션을 줄이도록 설정한 경우 비활성화
+
+      let W = 0, H = 0, flakes = [];
+      const isMobile = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+      const COUNT = isMobile ? 45 : 80;
+
+      function resize() {
+        W = canvas.width = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+      }
+      function makeFlake(initial) {
+        return {
+          x: Math.random() * W,
+          y: initial ? Math.random() * H : -10,
+          r: 1.5 + Math.random() * 3,
+          speed: 0.6 + Math.random() * 1.4,
+          swing: 20 + Math.random() * 30,
+          phase: Math.random() * Math.PI * 2,
+          opacity: 0.35 + Math.random() * 0.5,
+          drift: (Math.random() - 0.5) * 0.4
+        };
+      }
+      function init() {
+        resize();
+        flakes = Array.from({ length: COUNT }, () => makeFlake(true));
+      }
+      let raf = null;
+      function frame(t) {
+        ctx.clearRect(0, 0, W, H);
+        for (const f of flakes) {
+          f.y += f.speed;
+          f.x += f.drift + Math.sin(t / 1000 + f.phase) * 0.5;
+          if (f.y > H + 10) Object.assign(f, makeFlake(false));
+          if (f.x > W + 10) f.x = -10;
+          if (f.x < -10) f.x = W + 10;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+          ctx.fill();
+        }
+        raf = requestAnimationFrame(frame);
+      }
+      function start() {
+        if (raf === null) raf = requestAnimationFrame(frame);
+      }
+      function stop() {
+        if (raf !== null) cancelAnimationFrame(raf);
+        raf = null;
+        ctx.clearRect(0, 0, W, H);
+      }
+      window.addEventListener('resize', () => { resize(); });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stop(); else start();
+      });
+      init();
+      start();
+    })();
   </script>
 </body>
 </html>
