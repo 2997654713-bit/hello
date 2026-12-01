@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f0e5">
+  <meta name="description" content="솔담대학교 경영정보학과 윤서하의 한국어 포트폴리오">
+  <title>윤서하 | 경영정보 포트폴리오</title>
+  <style>
+    :root {
+      --cream: #f5f0e5;
+      --paper: #fffdf7;
+      --green: #183d32;
+      --green-2: #2d5b49;
+      --sage: #dce7d8;
+      --sage-2: #edf2e9;
+      --ink: #20352d;
+      --muted: #718078;
+      --line: #e5e2d7;
+      --accent: #d58a59;
+      --shadow: 0 18px 45px rgba(34, 57, 45, .10);
+      --radius: 24px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0; background: var(--cream); color: var(--ink);
+      font-family: Pretendard, "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65; letter-spacing: -.02em;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .site-header {
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(14px);
+      background: rgba(245, 240, 229, .9); border-bottom: 1px solid rgba(24,61,50,.08);
+    }
+    .nav-wrap {
+      max-width: 1120px; margin: auto; min-height: 76px; padding: 0 28px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .brand { font-size: 1.05rem; font-weight: 850; color: var(--green); letter-spacing: -.04em; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: 25px; }
+    .nav-links a { color: #52645b; font-size: .91rem; font-weight: 650; transition: color .2s; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--green); }
+    .nav-toggle {
+      display: none; border: 1px solid var(--line); background: var(--paper); color: var(--green);
+      border-radius: 12px; padding: 9px 12px; cursor: pointer;
+    }
+    main { overflow: clip; }
+    .container { max-width: 1120px; margin: auto; padding-left: 28px; padding-right: 28px; }
+    .hero { padding-top: 76px; padding-bottom: 82px; }
+    .hero-grid { display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 46px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; color: var(--green-2);
+      background: var(--sage); border-radius: 999px; padding: 7px 13px;
+      font-size: .78rem; font-weight: 800; letter-spacing: .04em;
+    }
+    .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #6f9a75; }
+    h1 { color: var(--green); font-size: clamp(2.8rem, 6vw, 5rem); line-height: 1.08; letter-spacing: -.07em; margin: 23px 0 18px; }
+    h1 em { color: var(--accent); font-style: normal; }
+    .hero-lead { color: #617168; font-size: 1.08rem; max-width: 520px; margin: 0 0 26px; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 30px; }
+    .hero-meta span { background: rgba(255,253,247,.75); border: 1px solid var(--line); padding: 7px 12px; border-radius: 10px; color: #53645b; font-size: .82rem; font-weight: 650; }
+    .actions { display: flex; flex-wrap: wrap; gap: 11px; align-items: center; }
+    .btn {
+      display: inline-flex; justify-content: center; align-items: center; gap: 8px;
+      border: 1px solid transparent; border-radius: 13px; padding: 12px 18px;
+      font-weight: 750; font-size: .91rem; cursor: pointer; min-height: 46px;
+    }
+    .btn-primary { background: var(--green); color: white; box-shadow: 0 8px 18px rgba(24,61,50,.15); }
+    .btn-primary:hover { background: #24513f; }
+    .btn-secondary { color: var(--green); background: var(--paper); border-color: var(--line); }
+    .btn-secondary:hover { border-color: #9aafa0; }
+    .scene-motion {
+      position: relative; width: 100%; max-width: 510px; justify-self: end;
+      transform: translate3d(0,0,0); transform-style: preserve-3d;
+      will-change: transform; isolation: isolate; touch-action: pan-y;
+    }
+    .scene-motion svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .scene-caption { color: #718078; font-size: .83rem; text-align: center; margin: 13px 8px 0; }
+    .section { padding-top: 78px; padding-bottom: 78px; }
+    .section-white { background: rgba(255,253,247,.72); }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 30px; }
+    .section-kicker { color: #8b9b8f; text-transform: uppercase; font-size: .75rem; letter-spacing: .13em; font-weight: 850; margin: 0 0 7px; }
+    h2 { color: var(--green); font-size: clamp(1.8rem, 3vw, 2.55rem); letter-spacing: -.055em; line-height: 1.2; margin: 0; }
+    .section-desc { color: var(--muted); max-width: 450px; margin: 0; font-size: .94rem; }
+    .about-card {
+      display: grid; grid-template-columns: 1.3fr .7fr; gap: 30px; background: var(--paper);
+      border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; box-shadow: var(--shadow);
+    }
+    .about-card p { margin: 0; color: #5e6e65; }
+    .about-card p + p { margin-top: 14px; }
+    .about-facts { display: grid; gap: 12px; align-content: center; }
+    .fact { padding: 13px 15px; background: var(--sage-2); border-radius: 14px; }
+    .fact small { display: block; color: #829187; font-size: .72rem; font-weight: 800; margin-bottom: 3px; }
+    .fact strong { color: var(--green); font-size: .91rem; }
+    .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .project-card {
+      display: flex; flex-direction: column; min-height: 300px; background: var(--paper);
+      border: 1px solid var(--line); border-radius: 20px; padding: 23px; box-shadow: 0 8px 24px rgba(34,57,45,.045);
+    }
+    .project-top { display: flex; justify-content: space-between; gap: 10px; align-items: center; margin-bottom: 22px; }
+    .project-no { color: #9aab9f; font-size: .78rem; font-weight: 850; letter-spacing: .1em; }
+    .tag { background: var(--sage-2); color: var(--green-2); padding: 5px 9px; border-radius: 8px; font-size: .72rem; font-weight: 800; }
+    .project-card h3 { margin: 0 0 10px; color: var(--green); font-size: 1.18rem; letter-spacing: -.04em; }
+    .project-card p { color: var(--muted); font-size: .9rem; margin: 0 0 20px; }
+    .project-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .text-link { border: 0; padding: 0; background: none; color: var(--green-2); font-weight: 800; cursor: pointer; font-size: .88rem; }
+    .text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .skills-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 42px; }
+    .skills-intro { color: var(--muted); margin: 15px 0 0; }
+    .skill-list { display: grid; gap: 17px; }
+    .skill-row { display: grid; grid-template-columns: 125px 1fr; align-items: center; gap: 18px; }
+    .skill-row strong { color: var(--green); font-size: .9rem; }
+    .skill-track { height: 9px; background: #e7e9df; border-radius: 99px; overflow: hidden; }
+    .skill-fill { height: 100%; background: #6f927b; border-radius: inherit; }
+    .skill-note { color: #91a097; font-size: .75rem; margin-top: 5px; }
+    .activity-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .activity {
+      display: flex; gap: 16px; padding: 19px; background: var(--paper); border: 1px solid var(--line); border-radius: 17px;
+    }
+    .activity-date { flex: 0 0 72px; color: #8a9a8e; font-size: .78rem; font-weight: 850; padding-top: 2px; }
+    .activity h3 { margin: 0 0 4px; color: var(--green); font-size: .97rem; }
+    .activity p { margin: 0; color: var(--muted); font-size: .84rem; }
+    .contact-panel {
+      background: var(--green); color: white; border-radius: 26px; padding: 38px;
+      display: flex; justify-content: space-between; align-items: center; gap: 25px;
+    }
+    .contact-panel h2 { color: white; margin-bottom: 10px; }
+    .contact-panel p { margin: 0; color: #c7d6cc; }
+    .contact-email { display: inline-flex; align-items: center; gap: 10px; background: #f8f4e9; color: var(--green); border-radius: 13px; padding: 13px 17px; font-weight: 850; white-space: nowrap; }
+    footer { color: #8b988f; font-size: .78rem; padding: 28px; text-align: center; }
+    .fiction-note { display: inline-block; margin-top: 8px; color: #9a8b76; }
+    .motion-control {
+      position: absolute; right: 12px; top: 12px; z-index: 2; background: rgba(255,253,247,.94);
+      color: var(--green); border: 1px solid rgba(24,61,50,.13); border-radius: 999px;
+      padding: 8px 12px; font-size: .75rem; font-weight: 800; cursor: pointer; box-shadow: 0 5px 14px rgba(24,61,50,.08);
+    }
+    .motion-control:focus-visible, .btn:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid #d58a59; outline-offset: 3px; }
+    .modal {
+      position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center;
+      padding: 22px; background: rgba(16,35,28,.55);
+    }
+    .modal.open { display: flex; }
+    .modal-dialog {
+      width: min(100%, 620px); max-height: min(82vh, 720px); overflow: auto; background: var(--paper);
+      border-radius: 22px; padding: 30px; box-shadow: 0 25px 70px rgba(0,0,0,.2);
+    }
+    .modal-head { display: flex; align-items: start; justify-content: space-between; gap: 20px; }
+    .modal-head h3 { color: var(--green); margin: 0; font-size: 1.45rem; }
+    .modal-close { border: 0; background: var(--sage-2); color: var(--green); width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 1.1rem; }
+    .modal-body { color: #5d6e64; margin-top: 18px; }
+    .modal-body h4 { color: var(--green); margin: 18px 0 5px; }
+    .modal-body ul { padding-left: 20px; }
+    @media (max-width: 800px) {
+      .nav-wrap { min-height: 68px; }
+      .nav-toggle { display: inline-flex; }
+      .nav-links {
+        display: none; position: absolute; left: 16px; right: 16px; top: 68px; padding: 16px;
+        flex-direction: column; align-items: stretch; gap: 0; background: var(--paper);
+        border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px 8px; }
+      .hero { padding-top: 52px; padding-bottom: 56px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+      .scene-motion { justify-self: center; max-width: 490px; }
+      .about-card, .skills-layout { grid-template-columns: 1fr; }
+      .project-grid { grid-template-columns: 1fr 1fr; }
+      .section { padding-top: 60px; padding-bottom: 60px; }
+    }
+    @media (max-width: 560px) {
+      .container { padding-left: 20px; padding-right: 20px; }
+      .nav-wrap { padding: 0 20px; }
+      h1 { font-size: clamp(2.65rem, 13vw, 3.7rem); }
+      .hero-lead { font-size: 1rem; }
+      .project-grid, .activity-list { grid-template-columns: 1fr; }
+      .section-heading { display: block; }
+      .section-desc { margin-top: 12px; }
+      .about-card { padding: 23px; }
+      .skill-row { grid-template-columns: 95px 1fr; gap: 12px; }
+      .contact-panel { padding: 27px 23px; flex-direction: column; align-items: flex-start; }
+      .contact-email { white-space: normal; }
+      .motion-control { top: 7px; right: 7px; }
+      .scene-caption { font-size: .78rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="#home" aria-label="윤서하 포트폴리오 홈">SEOHA<span>.</span></a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="메뉴 열기">☰ 메뉴</button>
+      <nav class="nav-links" id="navLinks" aria-label="주요 메뉴">
+        <a href="#about">소개</a><a href="#projects">프로젝트</a><a href="#skills">역량</a><a href="#activities">활동기록</a><a href="#contact">연락처</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container" id="home">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">DATA · BUSINESS · INSIGHT</span>
+          <h1>데이터로 읽고<br><em>가치로 연결하는</em><br>윤서하입니다.</h1>
+          <p class="hero-lead">복잡한 데이터를 이해하기 쉬운 정보로 바꾸고, 비즈니스의 더 나은 선택을 돕는 경영정보 인재를 꿈꿉니다.</p>
+          <div class="hero-meta">
+            <span>솔담대학교</span><span>경영정보학과</span><span>Moabit 에너지 지원</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="#projects">프로젝트 보기 <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-secondary" href="#contact">연락하기</a>
+          </div>
+        </div>
+
+        <div class="scene-motion" id="studioScene" aria-label="데이터 작업실 일러스트">
+          <button class="motion-control" id="motionToggle" type="button" aria-pressed="false">움직임 멈추기</button>
+          <svg viewBox="0 0 520 390" role="img" aria-labelledby="studioTitle studioDesc" xmlns="http://www.w3.org/2000/svg">
+            <title id="studioTitle">윤서하의 데이터 작업실</title>
+            <desc id="studioDesc">둥근 캐릭터가 나무 책상에서 듀얼 모니터로 데이터를 살펴보고 있습니다. 옆에는 식물과 머그컵이 있습니다.</desc>
+            <defs>
+              <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#edf1e6"/><stop offset="1" stop-color="#dce8d9"/></linearGradient>
+              <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d6a878"/><stop offset="1" stop-color="#bd895c"/></linearGradient>
+              <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#254b40"/><stop offset="1" stop-color="#16372f"/></linearGradient>
+              <filter id="softShadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="8"/></filter>
+            </defs>
+            <ellipse cx="262" cy="348" rx="205" ry="18" fill="#6f8975" opacity=".18" filter="url(#softShadow)"/>
+            <rect x="24" y="18" width="472" height="332" rx="34" fill="url(#wall)"/>
+            <circle cx="443" cy="76" r="28" fill="#f5dfb8" opacity=".8"/>
+            <path d="M56 287V90q0-10 10-10h42q10 0 10 10v197" fill="#e7eddf"/>
+            <path d="M68 108h38M68 127h38M68 146h38" stroke="#c4d4c4" stroke-width="5" stroke-linecap="round"/>
+            <!-- Plant -->
+            <path d="M77 267c-17-28-13-52 2-68 13 18 14 40-2 68Z" fill="#6d9877"/>
+            <path d="M91 267c-1-31 13-51 33-55 2 23-9 43-33 55Z" fill="#8cad82"/>
+            <path d="M87 267c-12-34-4-57 13-69 10 22 7 46-13 69Z" fill="#4f7e61"/>
+            <path d="M62 269h52l-7 35H69Z" fill="#d58a59"/><path d="M67 269h42" stroke="#f0bd91" stroke-width="5"/>
+            <!-- desk shadow and desk -->
+            <rect x="57" y="291" width="407" height="17" rx="8" fill="#a97850" opacity=".18"/>
+            <path d="M63 272h394l-17 25H80Z" fill="url(#wood)"/>
+            <path d="M98 297v44M421 297v44" stroke="#9b6d4b" stroke-width="10" stroke-linecap="round"/>
+            <!-- monitors -->
+            <rect x="137" y="103" width="126" height="103" rx="10" fill="#263d36"/>
+            <rect x="145" y="111" width="110" height="86" rx="5" fill="url(#screen)"/>
+            <rect x="278" y="91" width="139" height="115" rx="10" fill="#263d36"/>
+            <rect x="286" y="99" width="123" height="98" rx="5" fill="url(#screen)"/>
+            <path d="M200 206v20m-23 0h46M347 206v20m-25 0h50" stroke="#71877a" stroke-width="7" stroke-linecap="round"/>
+            <!-- screen charts -->
+            <path d="M158 177v-18l15-9 14 5 16-25 16 9 21-18" fill="none" stroke="#e8bd83" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M158 183h86M158 135h86" stroke="#77998a" stroke-width="1" opacity=".5"/>
+            <rect x="299" y="116" width="48" height="7" rx="3" fill="#a6c3a6"/>
+            <rect x="299" y="130" width="91" height="4" rx="2" fill="#789c8b"/>
+            <rect x="299" y="140" width="73" height="4" rx="2" fill="#789c8b"/>
+            <rect x="299" y="158" width="12" height="27" rx="3" fill="#d58a59"/>
+            <rect x="317" y="148" width="12" height="37" rx="3" fill="#91b79b"/>
+            <rect x="335" y="137" width="12" height="48" rx="3" fill="#e6bd82"/>
+            <rect x="353" y="153" width="12" height="32" rx="3" fill="#91b79b"/>
+            <rect x="371" y="128" width="12" height="57" rx="3" fill="#d58a59"/>
+            <!-- character -->
+            <ellipse cx="265" cy="258" rx="59" ry="48" fill="#f0c9a4"/>
+            <path d="M216 249c2-37 24-58 51-58 29 0 49 22 49 56-16-12-31-17-50-16-19 0-34 7-50 18Z" fill="#465c4b"/>
+            <circle cx="246" cy="251" r="4" fill="#36483d"/><circle cx="282" cy="251" r="4" fill="#36483d"/>
+            <path d="M253 265q12 10 24 0" fill="none" stroke="#b87564" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="232" cy="263" r="7" fill="#e9a58e" opacity=".65"/><circle cx="296" cy="263" r="7" fill="#e9a58e" opacity=".65"/>
+            <path d="M228 293q37 20 74 0l-7 17h-60Z" fill="#d58a59"/>
+            <!-- mug -->
+            <rect x="392" y="245" width="37" height="34" rx="8" fill="#fff8e9"/>
+            <path d="M429 252h8q12 0 7 13-3 8-15 7" fill="none" stroke="#fff8e9" stroke-width="6"/>
+            <path d="M402 240q-7-9 0-16m12 16q-7-9 0-16" stroke="#b6c7b5" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <!-- notebook and keyboard -->
+            <rect x="145" y="245" width="75" height="20" rx="5" fill="#e9e3d3" transform="rotate(-4 145 245)"/>
+            <path d="M153 251h56M155 257h49" stroke="#c3b9a4" stroke-width="2"/>
+            <rect x="292" y="281" width="74" height="9" rx="4" fill="#526f60"/>
+            <g fill="#b7c9b8"><circle cx="301" cy="285" r="1.5"/><circle cx="311" cy="285" r="1.5"/><circle cx="321" cy="285" r="1.5"/><circle cx="331" cy="285" r="1.5"/><circle cx="341" cy="285" r="1.5"/><circle cx="351" cy="285" r="1.5"/></g>
+            <path d="M118 66q18-18 36 0" stroke="#d58a59" stroke-width="4" stroke-linecap="round" fill="none" opacity=".8"/>
+            <circle cx="126" cy="55" r="4" fill="#d58a59"/><circle cx="148" cy="55" r="4" fill="#d58a59"/>
+          </svg>
+        </div>
+      </div>
+      <p class="scene-caption">작업실은 데이터를 관찰하고, 아이디어를 실험하며, 작은 인사이트를 쌓아가는 저의 학습 공간을 상징합니다.</p>
+    </section>
+
+    <section class="section section-white" id="about">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="section-kicker">01 · ABOUT ME</p><h2>소개</h2></div>
+          <p class="section-desc">기술과 비즈니스 사이에서 문제를 발견하고, 데이터로 해결의 실마리를 찾습니다.</p>
+        </div>
+        <div class="about-card">
+          <div>
+            <p>안녕하세요. 솔담대학교 경영정보학과에 재학 중인 윤서하입니다. 저는 숫자 자체보다 숫자가 설명하는 현상과 그 안에 숨은 고객의 필요에 관심이 많습니다.</p>
+            <p>수업과 프로젝트를 통해 데이터 분석, 정보시스템 기획, 비즈니스 문제 해결 역량을 꾸준히 키우고 있습니다. 앞으로는 에너지 산업의 운영 데이터를 활용해 효율과 지속가능성을 함께 높이는 기획자로 성장하고 싶습니다.</p>
+            <p>Moabit 에너지에서 현장의 문제를 세심하게 이해하고, 실행 가능한 데이터 기반 개선안을 제안하겠습니다.</p>
+          </div>
+          <div class="about-facts">
+            <div class="fact"><small>UNIVERSITY</small><strong>솔담대학교</strong></div>
+            <div class="fact"><small>MAJOR</small><strong>경영정보학과</strong></div>
+            <div class="fact"><small>CAREER GOAL</small><strong>에너지 데이터 기획</strong></div>
+            <div class="fact"><small>APPLYING TO</small><strong>Moabit 에너지</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="projects">
+      <div class="section-heading">
+        <div><p class="section-kicker">02 · SELECTED WORK</p><h2>프로젝트</h2></div>
+        <p class="section-desc">데이터 수집부터 분석, 시각화, 실행 제안까지 연결한 가상 프로젝트 3건입니다.</p>
+      </div>
+      <div class="project-grid">
+        <article class="project-card">
+          <div class="project-top"><span class="project-no">PROJECT 01</span><span class="tag">ENERGY DATA</span></div>
+          <h3>건물 에너지 사용량 분석</h3>
+          <p>시간대·요일별 전력 사용 패턴을 분석해 에너지 낭비 구간을 찾고 절감 아이디어를 제안했습니다.</p>
+          <div class="project-foot"><span class="tag">Python · 시각화</span><button class="text-link detail-btn" data-project="0">상세 보기 ↗</button></div>
+        </article>
+        <article class="project-card">
+          <div class="project-top"><span class="project-no">PROJECT 02</span><span class="tag">BUSINESS INTELLIGENCE</span></div>
+          <h3>고객 문의 데이터 대시보드</h3>
+          <p>문의 유형과 처리 시간을 구조화해 서비스 운영 현황을 한눈에 확인할 수 있는 대시보드를 설계했습니다.</p>
+          <div class="project-foot"><span class="tag">SQL · Power BI</span><button class="text-link detail-btn" data-project="1">상세 보기 ↗</button></div>
+        </article>
+        <article class="project-card">
+          <div class="project-top"><span class="project-no">PROJECT 03</span><span class="tag">SUSTAINABILITY</span></div>
+          <h3>친환경 캠퍼스 실천 제안</h3>
+          <p>교내 구성원의 친환경 행동 설문을 분석하고 참여율을 높이기 위한 서비스 개선안을 도출했습니다.</p>
+          <div class="project-foot"><span class="tag">설문 분석 · 기획</span><button class="text-link detail-btn" data-project="2">상세 보기 ↗</button></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-white" id="skills">
+      <div class="container skills-layout">
+        <div><p class="section-kicker">03 · CAPABILITIES</p><h2>역량</h2><p class="skills-intro">학습 및 가상 프로젝트 경험을 바탕으로 정리한 주요 역량입니다. 숙련도는 자기 평가 기준입니다.</p></div>
+        <div class="skill-list">
+          <div class="skill-row"><strong>데이터 분석</strong><div><div class="skill-track"><div class="skill-fill" style="width:82%"></div></div><div class="skill-note">Python · 기초 통계 · 데이터 정제</div></div></div>
+          <div class="skill-row"><strong>데이터베이스</strong><div><div class="skill-track"><div class="skill-fill" style="width:74%"></div></div><div class="skill-note">SQL · 관계형 데이터 모델링</div></div></div>
+          <div class="skill-row"><strong>시각화</strong><div><div class="skill-track"><div class="skill-fill" style="width:78%"></div></div><div class="skill-note">Power BI · 대시보드 구성</div></div></div>
+          <div class="skill-row"><strong>비즈니스 기획</strong><div><div class="skill-track"><div class="skill-fill" style="width:86%"></div></div><div class="skill-note">문제 정의 · 요구사항 분석 · 보고서 작성</div></div></div>
+          <div class="skill-row"><strong>협업</strong><div><div class="skill-track"><div class="skill-fill" style="width:88%"></div></div><div class="skill-note">팀 커뮤니케이션 · 발표 · 문서화</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="activities">
+      <div class="section-heading">
+        <div><p class="section-kicker">04 · EXPERIENCE</p><h2>활동 기록</h2></div>
+        <p class="section-desc">학습과 협업을 통해 관심 분야를 확장해 온 과정입니다.</p>
+      </div>
+      <div class="activity-list">
+        <article class="activity"><div class="activity-date">2025.03 – 06</div><div><h3>Yeoul Data Lab · 데이터 분석 인턴</h3><p>데이터 정합성 점검, 주간 리포트 작성 및 대시보드 업데이트 지원</p></div></article>
+        <article class="activity"><div class="activity-date">2025.09</div><div><h3>Byeolsup 데이터 챌린지</h3><p>공공 데이터를 활용한 지역 에너지 소비 패턴 분석 팀 프로젝트 참가</p></div></article>
+        <article class="activity"><div class="activity-date">2024.09 – 12</div><div><h3>교내 데이터 스터디</h3><p>Python과 SQL 기초 학습, 주 1회 분석 결과 공유 및 피드백</p></div></article>
+        <article class="activity"><div class="activity-date">2024.03 – 06</div><div><h3>비즈니스 아이디어 동아리</h3><p>생활 속 불편을 주제로 서비스 아이디어 발굴 및 발표 활동</p></div></article>
+      </div>
+    </section>
+
+    <section class="section container" id="contact">
+      <div class="contact-panel">
+        <div><p class="section-kicker" style="color:#a9c2af">05 · CONTACT</p><h2>함께 더 나은 가치를 만들어요.</h2><p>데이터와 비즈니스에 관한 이야기를 나누고 싶습니다.</p></div>
+        <a class="contact-email" href="mailto:seoha@example.com">✉ seoha@example.com</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    본 포트폴리오에 기재된 인물, 학교, 기업, 인턴십, 대회, 프로젝트 및 모든 활동 이력은 포트폴리오 제작을 위한 가상의 설정입니다.
+    <br><span class="fiction-note">Fictional portfolio · Yun Seoha · 2026</span>
+  </footer>
+
+  <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head"><h3 id="modalTitle">프로젝트 상세</h3><button class="modal-close" id="modalClose" aria-label="상세 창 닫기">×</button></div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // 모바일 메뉴
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    navToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', String(isOpen));
+      navToggle.textContent = isOpen ? '✕ 닫기' : '☰ 메뉴';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      navToggle.textContent = '☰ 메뉴';
+    }));
+
+    // 프로젝트 상세 보기
+    const projects = [
+      {
+        title: '건물 에너지 사용량 분석',
+        html: `<p>가상의 대학 건물 전력 사용 데이터를 바탕으로 낭비 가능성이 있는 시간대를 탐색한 프로젝트입니다.</p>
+          <h4>수행 내용</h4><ul><li>시간대·요일·공간 유형별 데이터 정리 및 결측치 확인</li><li>Python으로 사용량 추이와 피크 시간대 시각화</li><li>비사용 시간대 대기전력 관리와 냉난방 운영 점검 제안</li></ul>
+          <h4>결과 및 배운 점</h4><p>분석 결과를 실행 가능한 운영 제안으로 연결하는 경험을 쌓았습니다. 실제 절감 효과를 검증하려면 추가 계측과 현장 확인이 필요하다는 점도 확인했습니다.</p>`
+      },
+      {
+        title: '고객 문의 데이터 대시보드',
+        html: `<p>가상의 서비스 문의 데이터를 활용해 운영 담당자가 주요 현황을 빠르게 파악하도록 돕는 대시보드 기획 프로젝트입니다.</p>
+          <h4>수행 내용</h4><ul><li>문의 유형·접수 채널·처리 상태 기준으로 데이터 구조화</li><li>SQL 집계 쿼리로 유형별 건수와 평균 처리 시간 계산</li><li>핵심 지표와 필터 중심의 Power BI 화면 구성</li></ul>
+          <h4>결과 및 배운 점</h4><p>사용자의 의사결정 흐름을 먼저 정의한 뒤 지표와 화면을 설계하는 것이 중요하다는 점을 배웠습니다.</p>`
+      },
+      {
+        title: '친환경 캠퍼스 실천 제안',
+        html: `<p>캠퍼스 내 친환경 행동에 대한 가상 설문을 분석하고 참여 장벽을 낮추는 방안을 제안했습니다.</p>
+          <h4>수행 내용</h4><ul><li>설문 응답을 행동 유형과 참여 빈도 기준으로 분류</li><li>참여 동기와 불편 요인을 교차 분석</li><li>실천 정보 제공, 참여 리마인더, 활동 결과 공유 기능 제안</li></ul>
+          <h4>결과 및 배운 점</h4><p>데이터를 통해 사용자의 행동 맥락을 이해하고, 지속가능성 목표를 서비스 경험과 연결하는 관점을 익혔습니다.</p>`
+      }
+    ];
+    const modal = document.getElementById('projectModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    const closeModal = () => { modal.classList.remove('open'); document.body.style.overflow = ''; };
+    document.querySelectorAll('.detail-btn').forEach(button => {
+      button.addEventListener('click', () => {
+        const project = projects[Number(button.dataset.project)];
+        if (!project) return;
+        modalTitle.textContent = project.title;
+        modalBody.innerHTML = project.html;
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        document.getElementById('modalClose').focus();
+      });
+    });
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    modal.addEventListener('click', event => { if (event.target === modal) closeModal(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+
+    // 작업실 모션: rAF timestamp 기반 부유 + 데스크톱 포인터 기울기 + 스크롤 오프셋
+    const scene = document.getElementById('studioScene');
+    const motionToggle = document.getElementById('motionToggle');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const touchMode = window.matchMedia('(hover: none), (pointer: coarse)');
+    let userPaused = false;
+    let pageHidden = document.hidden;
+    let sceneRaf = null;
+    let pointerRaf = null;
+    let startTime = null;
+    let pointerX = 0, pointerY = 0, targetX = 0, targetY = 0;
+    let scrollOffset = 0;
+
+    function motionAllowed() {
+      return !userPaused && !reducedMotion.matches && !pageHidden;
+    }
+    function updateMotionButton() {
+      const systemReduced = reducedMotion.matches;
+      motionToggle.disabled = systemReduced;
+      motionToggle.textContent = systemReduced
+        ? '모션 설정으로 비활성화됨'
+        : (userPaused ? '움직임 재생하기' : '움직임 멈추기');
+      motionToggle.setAttribute('aria-pressed', String(userPaused || systemReduced));
+    }
+    function renderStatic() {
+      scene.style.transform = 'translate3d(0,0,0) rotateX(0deg) rotateY(0deg)';
+    }
+    function sceneFrame(timestamp) {
+      if (!motionAllowed()) {
+        sceneRaf = null;
+        renderStatic();
+        return;
+      }
+      if (startTime === null) startTime = timestamp;
+      const elapsed = timestamp - startTime;
+      const floatY = Math.sin((elapsed / 7000) * Math.PI * 2) * 5;
+      scene.style.transform =
+        `translate3d(${(pointerX * 3).toFixed(2)}px, ${(floatY - scrollOffset).toFixed(2)}px, 0) ` +
+        `rotateX(${(-pointerY * 4).toFixed(2)}deg) rotateY(${(pointerX * 4).toFixed(2)}deg)`;
+      sceneRaf = requestAnimationFrame(sceneFrame);
+    }
+    function pointerFrame() {
+      if (!motionAllowed()) {
+        pointerRaf = null;
+        return;
+      }
+      pointerX += (targetX - pointerX) * .12;
+      pointerY += (targetY - pointerY) * .12;
+      pointerRaf = requestAnimationFrame(pointerFrame);
+    }
+    function stopAnimation() {
+      if (sceneRaf !== null) cancelAnimationFrame(sceneRaf);
+      if (pointerRaf !== null) cancelAnimationFrame(pointerRaf);
+      sceneRaf = pointerRaf = null;
+      startTime = null;
+      renderStatic();
+    }
+    function syncAnimation() {
+      updateMotionButton();
+      if (!motionAllowed()) {
+        stopAnimation();
+        return;
+      }
+      if (sceneRaf === null) {
+        startTime = null;
+        sceneRaf = requestAnimationFrame(sceneFrame);
+      }
+      if (pointerRaf === null) pointerRaf = requestAnimationFrame(pointerFrame);
+    }
+
+    motionToggle.addEventListener('click', () => {
+      userPaused = !userPaused;
+      syncAnimation();
+    });
+    scene.addEventListener('pointermove', event => {
+      if (touchMode.matches || reducedMotion.matches || userPaused) return;
+      const rect = scene.getBoundingClientRect();
+      targetX = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width - .5) * 2));
+      targetY = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height - .5) * 2));
+    });
+    scene.addEventListener('pointerleave', () => { targetX = 0; targetY = 0; });
+    window.addEventListener('scroll', () => {
+      scrollOffset = Math.min(20, Math.max(0, window.scrollY * .035));
+    }, { passive: true });
+    document.addEventListener('visibilitychange', () => {
+      pageHidden = document.hidden;
+      syncAnimation();
+    });
+    reducedMotion.addEventListener?.('change', syncAnimation);
+    touchMode.addEventListener?.('change', () => {
+      if (touchMode.matches) {
+        pointerX = pointerY = targetX = targetY = 0;
+        syncAnimation();
+      }
+    });
+    syncAnimation();
+  </script>
+</body>
+</html>
